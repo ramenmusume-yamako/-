@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <link rel="icon" type="image/png" href="rogo.webp">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>キャラクター選択</title>
@@ -169,16 +171,13 @@
         </div>
     </div>
 
-    <script>
-        const CHAR_DATA = {
-            hajime: { name: "ハジメ",     imgL: "hajimel.png" }, 
-            meana:  { name: "メーナ",     imgL: "meanal.png" },  
-            boy:    { name: "中華ボーイ",   imgL: "boy_l.png" },  
-            aniki:  { name: "チャーシュー兄", imgL: "aniki_l.png" }, 
-            naruto: { name: "ナルトちゃん", imgL: "naruto_l.png" }  
-        };
+    <script src="chara-data.js"></script>
 
-        const CHAR_KEYS = Object.keys(CHAR_DATA);
+    <script>
+        const CHAR_DATA = window.CHAR_DATA;
+
+        const CHAR_KEYS = CHAR_DATA.map(char => char.id);
+
         let tempSelectedChar = localStorage.getItem("selectedChar") || "hajime";
         
         let unlocked = [];
@@ -187,7 +186,9 @@
             unlocked.push("hajime"); 
             localStorage.setItem("unlockedChars", JSON.stringify(unlocked));
         }
-        if (!CHAR_DATA[tempSelectedChar]) tempSelectedChar = "hajime";
+        if (!CHAR_KEYS.includes(tempSelectedChar)) {
+            tempSelectedChar = "hajime";
+        }
 
         function renderGrid() {
             const container = document.getElementById("gridContainer");
@@ -222,7 +223,7 @@
 
                 if (i < CHAR_KEYS.length) {
                     const id = CHAR_KEYS[i];
-                    const char = CHAR_DATA[id];
+                    const char = CHAR_DATA.find(c => c.id === id);
                     const isUnlocked = unlocked.includes(id);
 
                     card.className = `char-card ${isUnlocked ? 'unlocked' : 'locked'} ${tempSelectedChar === id ? 'selected' : ''}`;

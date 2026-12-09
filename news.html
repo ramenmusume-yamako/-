@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <link rel="icon" type="image/png" href="rogo.webp">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>かわら版（お知らせ） | ラーメン娘</title>
+    <title>お知らせ| ラーメン娘</title>
 
     <link rel="stylesheet" href="news.css">
     <link rel="stylesheet" href="debug-button.css">
+    <link rel="stylesheet" href="common-menu.css">
 
     <!-- Cropper.js (画像トリミング用ライブラリ) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
@@ -129,40 +132,9 @@
     </a>
 
 
-    <!-- =========================================================
-         共通ヘッダー
-         PC：赤いヘッダー＋ロゴ＋横並びナビ
-         スマホ：今までのハンバーガーメニュー
-         ========================================================= -->
-    <header class="common-pc-header">
+    <!-- ハンバーガーメニュー -->
+    <header class="site-header">
 
-        <!-- PC用ヘッダー背景 -->
-        <div class="common-pc-header-bg"></div>
-
-
-        <!-- PC用ナビゲーション -->
-        <nav class="pc-header-nav">
-
-            <div class="pc-nav-left">
-                <a href="index.html">ホーム</a>
-                <span>|</span>
-                <a href="character.html">キャラ紹介</a>
-            </div>
-
-            <a href="index.html" class="pc-header-logo">
-                <img src="rogo.png" alt="ラーメン娘">
-            </a>
-
-            <div class="pc-nav-right">
-                <a href="game.html">ミニゲーム</a>
-                <span>|</span>
-                <a href="news.html">お知らせ</a>
-            </div>
-
-        </nav>
-
-
-        <!-- スマホ用ハンバーガーメニュー -->
         <div class="hamburger-menu">
 
             <input type="checkbox" id="menu-btn-check">
@@ -185,10 +157,6 @@
     </header>
 
 
-    <!-- 背景の「瓦版」 -->
-    <div class="deco-text">瓦版</div>
-
-
     <!-- =========================================================
          メイン
          ========================================================= -->
@@ -197,8 +165,7 @@
         <div class="news-card-box">
 
             <div class="news-header">
-                <span class="sub-title">―― 最新情報 ――</span>
-                <h1 class="page-title">かわら版（お知らせ）</h1>
+                <h1 class="page-title">お知らせ</h1>
             </div>
 
 
@@ -218,10 +185,7 @@
 
             <!-- 動的にお知らせが入るリスト -->
             <ul class="news-list" id="news-list"></ul>
-
-
-            <div class="hanko">通</div>
-
+            
         </div>
 
     </main>

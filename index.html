@@ -1,22 +1,47 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <link rel="icon" type="image/png" href="rogo.webp">
+  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ラーメン娘ホームページ</title>
+    <link rel="stylesheet" href="common-menu.css">
     <link rel="stylesheet" href="hp.css">
     <link rel="stylesheet" href="debug-button.css">
+    <link rel="stylesheet" href="opening.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+    <filter id="header-color-tone"
+            color-interpolation-filters="sRGB">
+        <feColorMatrix
+            type="matrix"
+            values="
+                0.35 0    0    0  0.32627
+                0    0.35 0    0  0
+                0    0    0.35 0  0
+                0    0    0    1  0
+            "
+        />
+    </filter>
+</svg>
+  
+  <script src="opening.js"></script>
   <a id="debug-spana-btn" href="debug.html" aria-label="デバッグページへ">
     <img src="spana.png" alt="">
 </a>
-<header>
+<!-- ハンバーガーメニュー -->
+<header class="site-header">
+
     <div class="hamburger-menu">
+
         <input type="checkbox" id="menu-btn-check">
+
         <label for="menu-btn-check" class="menu-btn">
-        <span></span>
+            <span></span>
         </label>
+
         <div class="menu-content">
             <ul>
                 <li><a href="index.html">ホーム</a></li>
@@ -25,26 +50,9 @@
                 <li><a href="news.html">お知らせ</a></li>
             </ul>
         </div>
+
     </div>
 
-    <!-- PC用ナビゲーション -->
-    <nav class="pc-header-nav">
-        <div class="pc-nav-left">
-            <a href="index.html">ホーム</a>
-            <span>|</span>
-            <a href="character.html">キャラ紹介</a>
-        </div>
-
-        <a href="index.html" class="pc-header-logo">
-            <img src="rogo.png" alt="ラーメン娘">
-        </a>
-
-        <div class="pc-nav-right">
-            <a href="game.html">ミニゲーム</a>
-            <span>|</span>
-            <a href="news.html">お知らせ</a>
-        </div>
-    </nav>
 </header>
 
     <div class="shop-kanban">
@@ -60,8 +68,27 @@
     <main class="main-container">
         
         <section id="hero" class="menu-card-home">
-            <h2 class="section-title">What are Ra-men Girls?</h2>
-            <p class="intro-text">山形工業高校と山形のラーメン屋さんが協力して行っている企画。<br>ラーメン消費量日本一位である山形県の様々なラーメン屋さんの魅力を伝えることが目的。<br>ラーメン屋さんごとにそれぞれのお店の魅力を詰め込んだ"ラーメン娘"という女の子キャラクターを作り、宣伝している。</p>
+
+          <div class="intro-content">
+
+            <!-- 左側：見出しと説明文 -->
+            <div class="intro-text-area">
+              <h2 class="section-title">What are Ra-men Girls?</h2>
+
+              <p class="intro-text">
+                山形工業高校と山形のラーメン屋さんが協力して行っている企画。<br>
+                ラーメン消費量日本一位である山形県の様々なラーメン屋さんの魅力を伝えることが目的。<br>
+                ラーメン屋さんごとにそれぞれのお店の魅力を詰め込んだ"ラーメン娘"という女の子キャラクターを作り、宣伝している。
+              </p>
+            </div>
+
+            <!-- 右側：ハジメの画像 -->
+            <div class="intro-image-area">
+              <img src="hajime.webp" alt="ハジメ">
+            </div>
+
+          </div>
+
         </section>
 
         <section class="home-news">

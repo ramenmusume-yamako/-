@@ -1,0 +1,424 @@
+
+/* =========================================================
+   1. 共通ヘッダー
+   ========================================================= */
+
+.site-header {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+
+/* =========================================================
+   2. ハンバーガーメニューの基本設定
+   ========================================================= */
+
+#menu-btn-check {
+    display: none;
+}
+
+.hamburger-menu {
+    display: block;
+}
+
+
+
+
+/* 3. 提灯画像のメニューボタン */
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    display: block;
+    box-sizing: border-box;
+    width: 64px;
+    height: 64px;
+
+    z-index: 100;
+    cursor: pointer;
+
+    /* 灰色の背景と赤い枠 */
+    background-color: #2b2b2b;
+    border: 2px solid #800000;
+    border-radius: 5px;
+
+    /* 提灯の画像 */
+    background-image: url("tyoutin.webp");
+    background-size: 85%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 三本線を非表示 */
+.menu-btn span {
+    display: none;
+}
+
+/* 下に「メニュー」と表示 */
+.menu-btn::after {
+    content: "メニュー";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin-top: 4px;
+    color: #2b2b2b;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 4. スマホ */
+@media (max-width: 599px) {
+    .menu-btn {
+        top: 15px;
+        right: 15px;
+        width: 48px;
+        height: 48px;
+        background-size: 85%;
+    }
+
+    .menu-btn::after {
+        font-size: 12px;
+    }
+}
+
+
+/* 4. スマホ */
+@media (max-width: 599px) {
+    .menu-btn {
+        top: 15px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+
+/* =========================================================
+   5. 食券メニュー本体
+========================================================= */
+
+.menu-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 95;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+
+    transform: translateX(100%);
+    transition: transform 0.55s ease-in-out;
+
+    overflow: hidden;
+}
+
+/* 木目の背景 */
+.menu-content::before {
+    content: "";
+    position: absolute;
+
+    width: 100vh;
+    height: 100vw;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+
+    background-image: url("mokume.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+#menu-btn-check:checked ~ .menu-content {
+    transform: translateX(0);
+}
+
+/* メニューを開いたとき */
+#menu-btn-check:checked ~ .menu-content {
+    transform: translateX(0);
+    transition-delay: 0s;
+}
+
+
+
+/* =========================================================
+   6. 食券の配置
+========================================================= */
+
+.menu-content ul {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.menu-content ul li {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: clamp(180px, 27vw, 300px);
+    height: 150px;
+
+    border: none;
+
+    transform: translate(-50%, -50%) rotate(0deg);
+
+    transition:
+        top 0.8s ease,
+        left 0.8s ease,
+        transform 0.8s ease;
+
+    z-index: 1;
+}
+
+/* 食券の共通設定 */
+.menu-content ul li a {
+    display: block;
+
+    width: 100%;
+    height: 150px;
+
+    padding: 0;
+
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    border: none;
+    box-shadow: none;
+
+    font-size: 0;
+    text-decoration: none;
+
+    transition: transform 0.2s;
+}
+
+/* ホーム */
+.menu-content ul li:nth-child(1) a {
+    background-image: url("indexShoku.png");
+}
+
+/* キャラ紹介 */
+.menu-content ul li:nth-child(2) a {
+    background-image: url("characterShoku.png");
+}
+
+/* ミニゲーム */
+.menu-content ul li:nth-child(3) a {
+    background-image: url("gameShoku.png");
+}
+
+/* お知らせ */
+.menu-content ul li:nth-child(4) a {
+    background-image: url("newsShoku.png");
+}
+
+/* =========================================================
+   7. 食券の配置（重ならないジグザグ）
+========================================================= */
+
+/* ホーム：左上 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
+    top: 20%;
+    left: 37%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    transition-delay: 0.5s;
+}
+
+/* キャラ紹介：右上 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
+    top: 39%;
+    left: 70%;
+    transform: translate(-50%, -50%) rotate(8deg);
+    transition-delay: 0.58s;
+}
+
+/* ミニゲーム：左下 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
+    top: 60%;
+    left: 37%;
+    transform: translate(-50%, -50%) rotate(-7deg);
+    transition-delay: 0.66s;
+}
+
+/* お知らせ：右下 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
+    top: 79%;
+    left: 70%;
+    transform: translate(-50%, -50%) rotate(6deg);
+    transition-delay: 0.74s;
+}
+
+/* =========================================================
+   8. 閉じるときの動き
+========================================================= */
+
+/* 食券が中央に戻る */
+#menu-btn-check:not(:checked) ~ .menu-content ul li {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    transition-delay: 0s;
+}
+
+/* 食券が戻ってから木目が右へ移動 */
+#menu-btn-check:not(:checked) ~ .menu-content {
+    transition-delay: 0.8s;
+}
+
+
+/* =========================================================
+   9. スマホ用
+========================================================= */
+
+@media (max-width: 599px) {
+
+    .menu-content ul li {
+        width: 42vw;
+    }
+
+    .menu-content ul li a {
+        height: 150px;
+        min-height: 0;
+        padding: 0;
+        font-size: 0;
+    }
+
+    /* ホーム */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
+        top: 19%;
+        left: 35%;
+        transform: translate(-50%, -50%) rotate(-10deg);
+    }
+
+    /* キャラ紹介 */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
+        top: 40%;
+        left: 72%;
+        transform: translate(-50%, -50%) rotate(8deg);
+    }
+
+    /* ミニゲーム */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
+        top: 60%;
+        left: 35%;
+        transform: translate(-50%, -50%) rotate(-7deg);
+    }
+
+    /* お知らせ */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
+        top: 80%;
+        left: 72%;
+        transform: translate(-50%, -50%) rotate(6deg);
+    }
+}
+
+/* =========================================================
+   7. デバッグ用リンク
+   ========================================================= */
+
+.menu-content ul li a.debug-link {
+    color: #ff4757;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   8. スマホ用のサイズ調整
+   ========================================================= */
+
+@media (max-width: 599px) {
+
+    .menu-btn {
+        top: 15px;
+        right: 15px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+    .menu-btn span,
+    .menu-btn span::before,
+    .menu-btn span::after {
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+    }
+
+    .menu-btn span::before {
+        bottom: 6px;
+    }
+
+    .menu-btn span::after {
+        top: 6px;
+    }
+
+}
+
+/* ホバーしても食券の画像を維持する */
+.menu-content ul li:nth-child(1) a:hover {
+    background: url("indexShoku.png") center / contain no-repeat !important;
+}
+
+.menu-content ul li:nth-child(2) a:hover {
+    background: url("characterShoku.png") center / contain no-repeat !important;
+}
+
+.menu-content ul li:nth-child(3) a:hover {
+    background: url("gameShoku.png") center / contain no-repeat !important;
+}
+
+.menu-content ul li:nth-child(4) a:hover {
+    background: url("newsShoku.png") center / contain no-repeat !important;
+}
+
+/* 浮き上がる動きだけ残す */
+.menu-content ul li a:hover {
+    transform: translateY(-8px);
+    filter: none;
+    opacity: 1;
+}
+
+/* =========================================================
+   食券だけを浮かせる
+========================================================= */
+
+/* 机の背景はホバーの影響を受けない */
+.menu-content::before {
+    pointer-events: none;
+}
+
+/* 食券の基本設定 */
+.menu-content ul li a {
+    transition: transform 0.25s ease;
+}
+
+/* 食券にマウスを合わせたとき */
+.menu-content ul li a:hover {
+    transform: translateY(-8px);
+    filter: none;
+    opacity: 1;
+}

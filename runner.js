@@ -97,24 +97,16 @@ function stopBGM() {
 // キャラクター
 // ==============================
 
-const charAssets = {
-    meana: {
-        left: 'meanal.png',
-        right: 'meanar.png'
-    },
-    hajime: {
-        left: 'hajimel.png',
-        right: 'hajimer.png'
-    },
-    aniki: {
-        left: 'aniki_l.png',
-        right: 'aniki_r.png'
-    },
-    naruto: {
-        left: 'naruto_l.png',
-        right: 'naruto_r.png'
-    }
-};
+// chara-data.js の共通データからゲーム用画像を取得
+const charAssets = Object.fromEntries(
+    window.CHAR_DATA.map(char => [
+        char.id,
+        {
+            left: char.imgL,
+            right: char.imgR
+        }
+    ])
+);
 
 const currentSelectedCharId =
     localStorage.getItem('selectedChar') || 'hajime';
@@ -314,7 +306,7 @@ const obstacleTypes = [
     {
         id: 'nori',
         w: 220,
-        h: 86,
+        h: 150,
         img: imgNori
     },
     {

@@ -1,0 +1,124 @@
+/* 画面全体 */
+#ramen-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+    background: white;
+}
+
+/* シーン */
+.opening-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* 扉の表示領域 */
+.opening-door-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: white;
+}
+
+/* 扉の画像 */
+.opening-door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* 右の扉 */
+.opening-door-right {
+    left: calc(50% - 5px);
+    width: calc(50% + 5px);
+    z-index: 1;
+}
+
+/* 左の扉 */
+.opening-door-left {
+    left: 0;
+    width: calc(50% + 5px);
+    z-index: 2;
+}
+
+/* 看板の画像 */
+.opening-sign {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    width: clamp(120px, 22vw, 190px);
+    height: clamp(150px, 28vh, 230px);
+    object-fit: fill;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* 看板の揺れと飛び出し */
+#ramen-opening.is-playing .opening-sign {
+    animation:
+        sign-sway 0.55s ease-in-out 2,
+        sign-fly 0.65s ease-in 1.25s forwards;
+}
+
+@keyframes sign-sway {
+    0%, 100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-50%) rotate(7deg);
+    }
+
+    75% {
+        transform: translateX(-50%) rotate(-7deg);
+    }
+}
+
+/* 看板が飛んでいく */
+@keyframes sign-fly {
+    to {
+        transform: translate(220px, -350px) rotate(55deg);
+        opacity: 0;
+    }
+}
+
+/* 左の扉だけ右へスライド */
+#ramen-opening.is-playing .opening-door-left {
+    animation: door-left-slide 1.5s ease-in-out 1.9s forwards;
+}
+
+@keyframes door-left-slide {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* 最後に画面を消す */
+#ramen-opening.is-playing {
+    animation: opening-fade 0.6s ease 3.5s forwards;
+}
+
+@keyframes opening-fade {
+    to {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+    #ramen-opening,
+    #ramen-opening * {
+        animation: none !important;
+    }
+}
