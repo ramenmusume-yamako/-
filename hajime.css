@@ -459,7 +459,7 @@ body::before {
 12. スマホ・タブレット
 ========================================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
 
     /* 戻るボタン */
 
@@ -580,4 +580,89 @@ body::before {
         aspect-ratio: 1 / 1.1;
     }
 
+}
+
+/* PCで画面幅を狭めて1枚表示になった場合 */
+@media (max-width: 600px) and (hover: hover) and (pointer: fine) {
+
+    /* 店舗写真スライダー */
+    .shop-photo-slider {
+        width: 70%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 店舗のメイン写真 */
+    .shop-main-photo {
+        width: 67%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Googleマップ */
+    .map-area {
+        width: 75%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* おすすめメニュー横のミニキャラ */
+    .recommend-image {
+        width: 150px;
+    }
+        /* 店舗の説明文 */
+    .shop-introduction-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* HP・Xのアイコン */
+    .shop-image-buttons {
+        justify-content: center;
+    }
+}
+
+/* Introduction */
+.shop-info-title {
+    display: inline-block;
+    margin: 0 0 30px;
+    padding-bottom: 10px;
+
+    color: #800000;
+    font-size: 1.8rem;
+
+    border-bottom: 2px solid #2b2b2b;
+}
+
+/* キャラクター紹介 */
+.character-introduction {
+    margin-bottom: 45px;
+    padding-bottom: 30px;
+
+    border-bottom: 2px dashed #ccc;
+}
+
+/* キャラクター名 */
+.chara-name {
+    margin: 5px 0 20px;
+    padding-bottom: 5px;
+
+    color: #800000;
+    font-size: 3rem;
+
+    border-bottom: 2px solid #2b2b2b;
+}
+
+/* 店舗情報の見出し */
+.shop-section-title {
+    margin: 0 0 25px;
+    font-size: 1.5rem;
+    color: #800000;
+}
+
+/* 店舗名 */
+.shop-name {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    color: #800000;
 }
